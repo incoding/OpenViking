@@ -268,7 +268,12 @@ def gateway(
         description="HTTP API for Vikingbot chat",
         version="1.0.0",
     )
-
+    fastapi_app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
     cron = prepare_cron(bus)
     channels = prepare_channel(
         config, bus, fastapi_app=fastapi_app, enable_openapi=True, openapi_port=port
